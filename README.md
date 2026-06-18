@@ -66,7 +66,3 @@ The page includes a visual flow explaining:
 4. Toggle theme mode and inspect the task counters.
 5. Check the browser console for event propagation logs.
 
-## Notes
-
-- No frameworks or libraries were used beyond Tailwind CSS for styling.
-- All task behavior is implemented with Vanilla JavaScript and DOM APIs.
