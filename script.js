@@ -53,19 +53,19 @@ function shouldShowTask(task) {
 function createTaskElement(task) {
   const card = document.createElement("article");
   card.className =
-    "task-card rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm transition hover:border-secondary/70";
+    "task-card rounded-3xl border p-5 shadow-sm transition hover:border-secondary/70";
   card.dataset.id = task.id;
   card.dataset.status = task.status;
   card.dataset.category = task.category;
 
   const title = document.createElement("h3");
-  title.className = "text-xl font-semibold text-slate-900";
+  title.className = "text-xl font-semibold";
   title.textContent = task.title;
 
   const meta = document.createElement("div");
   meta.className =
-    "mt-3 flex flex-wrap items-center gap-2 text-sm text-slate-600";
-  meta.innerHTML = `<span class="rounded-full bg-slate-100 px-3 py-1">${task.category}</span><span>Status: ${task.status}</span>`;
+    "mt-3 flex flex-wrap items-center gap-2 text-sm";
+  meta.innerHTML = `<span class="category-badge rounded-full px-3 py-1">${task.category}</span><span>Status: ${task.status}</span>`;
 
   const buttonGroup = document.createElement("div");
   buttonGroup.className = "mt-5 flex flex-wrap gap-3";
@@ -73,14 +73,14 @@ function createTaskElement(task) {
   const editButton = document.createElement("button");
   editButton.type = "button";
   editButton.className =
-    "rounded-2xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-primary hover:text-primary";
+    "rounded-2xl border px-4 py-2 text-sm font-semibold transition hover:border-primary hover:text-primary";
   editButton.textContent = "Edit";
   editButton.dataset.action = "edit";
 
   const completeButton = document.createElement("button");
   completeButton.type = "button";
   completeButton.className =
-    "rounded-2xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-500";
+    "rounded-2xl border px-4 py-2 text-sm font-semibold transition hover:border-emerald-500 hover:text-emerald-500";
   completeButton.textContent =
     task.status === "completed" ? "Mark Pending" : "Complete";
   completeButton.dataset.action = "toggle-complete";
@@ -193,17 +193,27 @@ function initializePropagationDemo() {
 }
 
 function initializeThemeToggle() {
+  // Load theme from localStorage or default to light
+  const savedTheme = localStorage.getItem("theme") || "light";
+  document.body.dataset.theme = savedTheme;
+  updateThemeButton(savedTheme);
+
   themeToggle.addEventListener("click", () => {
     const body = document.body;
     const currentTheme = body.dataset.theme;
     const nextTheme = currentTheme === "light" ? "dark" : "light";
+    
     body.dataset.theme = nextTheme;
-    body.classList.toggle("bg-slate-950", nextTheme === "dark");
-    body.classList.toggle("text-slate-100", nextTheme === "dark");
-    body.classList.toggle("bg-slate-50", nextTheme === "light");
-    body.classList.toggle("text-slate-900", nextTheme === "light");
-    themeToggle.textContent = nextTheme === "dark" ? "Light Mode" : "Dark Mode";
+    localStorage.setItem("theme", nextTheme);
+    updateThemeButton(nextTheme);
   });
+}
+
+function updateThemeButton(theme) {
+  themeToggle.textContent = theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+  themeToggle.className = theme === "dark" 
+    ? "rounded-full bg-yellow-500 px-4 py-2 text-slate-900 font-semibold transition hover:bg-yellow-600"
+    : "rounded-full bg-primary px-4 py-2 text-white font-semibold transition hover:bg-indigo-600";
 }
 
 function setupForm() {
