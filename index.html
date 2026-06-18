@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#4f46e5",
+              secondary: "#14b8a6",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-300"
+    data-theme="light"
+  >
+    <main class="mx-auto max-w-6xl p-6">
+      <header
+        class="mb-8 flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-sm backdrop-blur-md"
+      >
+        <div
+          class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+        >
+          <div>
+            <h1 class="text-4xl font-semibold text-slate-900">Task Manager</h1>
+          </div>
+          <div
+            class="flex items-center gap-3 rounded-full border border-slate-300 bg-slate-100 px-4 py-2 shadow-sm"
+          >
+            <span class="text-sm font-medium text-slate-700">Theme</span>
+            <button
+              id="themeToggle"
+              class="rounded-full bg-primary px-4 py-2 text-white transition hover:bg-indigo-600"
+            >
+              Dark Mode
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <div class="space-y-6">
+          <article
+            class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
+          >
+            <h2 class="text-2xl font-semibold text-slate-900">Add New Task</h2>
+            <form id="taskForm" class="mt-6 grid gap-4">
+              <label class="grid gap-2">
+                <span class="font-medium text-slate-700">Task Title</span>
+                <input
+                  id="taskTitle"
+                  type="text"
+                  placeholder="Enter task title"
+                  class="rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  required
+                />
+              </label>
+              <label class="grid gap-2">
+                <span class="font-medium text-slate-700">Category</span>
+                <select
+                  id="taskCategory"
+                  class="rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                >
+                  <option value="Work">Work</option>
+                  <option value="Study">Study</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+              <button
+                type="submit"
+                class="rounded-2xl bg-secondary px-6 py-3 text-sm font-semibold text-white transition hover:bg-teal-600"
+              >
+                Add Task
+              </button>
+            </form>
+          </article>
+
+          <article
+            class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
+          >
+            <h2 class="text-2xl font-semibold text-slate-900">Task Controls</h2>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-3xl border border-slate-200 bg-slate-50 p-4">
+                <label class="block font-medium text-slate-700"
+                  >Search Tasks</label
+                >
+                <input
+                  id="searchInput"
+                  type="search"
+                  placeholder="Search by title"
+                  class="mt-3 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                />
+              </div>
+              <div class="rounded-3xl border border-slate-200 bg-slate-50 p-4">
+                <label class="block font-medium text-slate-700"
+                  >Filter Category</label
+                >
+                <select
+                  id="filterCategory"
+                  class="mt-3 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                >
+                  <option value="all">All</option>
+                  <option value="Work">Work</option>
+                  <option value="Study">Study</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
+          >
+            <h2 class="text-2xl font-semibold text-slate-900">Counters</h2>
+            <div class="mt-6 grid gap-4 sm:grid-cols-3">
+              <div class="rounded-3xl bg-primary/10 p-4 text-slate-900">
+                <p class="text-sm font-medium">Total Tasks</p>
+                <p id="totalCount" class="mt-3 text-3xl font-semibold">0</p>
+              </div>
+              <div class="rounded-3xl bg-emerald-100 p-4 text-slate-900">
+                <p class="text-sm font-medium">Completed</p>
+                <p id="completedCount" class="mt-3 text-3xl font-semibold">0</p>
+              </div>
+              <div class="rounded-3xl bg-amber-100 p-4 text-slate-900">
+                <p class="text-sm font-medium">Pending</p>
+                <p id="pendingCount" class="mt-3 text-3xl font-semibold">0</p>
+              </div>
+            </div>
+            <button
+              id="clearTasks"
+              class="mt-6 w-full rounded-2xl bg-red-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-red-600"
+            >
+              Clear All Tasks
+            </button>
+          </article>
+        </div>
+
+        <section class="space-y-6">
+          <article
+            class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
+          >
+            <h2 class="text-2xl font-semibold text-slate-900">Tasks</h2>
+            <div id="tasksContainer" class="mt-6 space-y-4"></div>
+            <p
+              id="emptyState"
+              class="mt-6 rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-6 text-slate-500"
+            >
+              No tasks yet. Add one to get started.
+            </p>
+          </article>
+
+          <article
+            class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
+          >
+            <h2 class="text-2xl font-semibold text-slate-900">
+              Event Propagation Demo
+            </h2>
+            <div
+              id="grandparent"
+              class="mt-6 rounded-3xl border border-blue-300 bg-blue-50 p-4"
+            >
+              <p class="font-semibold text-slate-800">Grandparent</p>
+              <div
+                id="parent"
+                class="mt-4 rounded-3xl border border-cyan-300 bg-cyan-50 p-4"
+              >
+                <p class="font-semibold text-slate-800">Parent</p>
+                <button
+                  id="childButton"
+                  class="mt-4 rounded-2xl bg-primary px-4 py-3 text-white transition hover:bg-indigo-600"
+                >
+                  Child Button
+                </button>
+              </div>
+            </div>
+            <p class="mt-4 text-sm text-slate-600">
+              Open the browser console and click the child button to see
+              bubbling and capturing order.
+            </p>
+          </article>
+
+          <article
+            class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
+          >
+            <h2 class="text-2xl font-semibold text-slate-900">
+              Browser Rendering Pipeline
+            </h2>
+            <div class="mt-6 grid gap-4">
+              <div
+                class="flow-card rounded-3xl border border-slate-200 bg-slate-50 p-4 text-slate-800"
+              >
+                HTML
+              </div>
+              <div
+                class="flow-card rounded-3xl border border-slate-200 bg-slate-50 p-4 text-slate-800"
+              >
+                Parsing
+              </div>
+              <div
+                class="flow-card rounded-3xl border border-slate-200 bg-slate-50 p-4 text-slate-800"
+              >
+                Tokenization
+              </div>
+              <div
+                class="flow-card rounded-3xl border border-slate-200 bg-slate-50 p-4 text-slate-800"
+              >
+                DOM Tree
+              </div>
+              <div
+                class="flow-card rounded-3xl border border-slate-200 bg-slate-50 p-4 text-slate-800"
+              >
+                CSS
+              </div>
+              <div
+                class="flow-card rounded-3xl border border-slate-200 bg-slate-50 p-4 text-slate-800"
+              >
+                CSSOM Tree
+              </div>
+              <div
+                class="flow-card rounded-3xl border border-slate-200 bg-slate-50 p-4 text-slate-800"
+              >
+                DOM Tree + CSSOM Tree
+              </div>
+              <div
+                class="flow-card rounded-3xl border border-slate-200 bg-slate-50 p-4 text-slate-800"
+              >
+                Render Tree
+              </div>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
